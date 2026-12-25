@@ -118,7 +118,8 @@ jobs:
 
     - name: Test wheel
       run: |
-        pip install --user dist/${{ steps.build-wheel.outputs.filename }}
+        python -m pip install --user dist/${{ steps.build-wheel.outputs.filename }}
+        python -c "import curses; import curses.panel"
 
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
